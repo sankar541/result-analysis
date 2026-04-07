@@ -53,9 +53,6 @@ exports.createMarks = catchAsync(async (req, res, next) => {
     return next(new appError("Subject not found", 404));
   }
 
-if (!subject.teacher || subject.teacher.toString() !== req.user._id.toString()) {
-  return next(new appError("Not allowed", 403));
-}
 
   // 3️⃣ find student
   const student = await Student.findOne({ registrationNumber });

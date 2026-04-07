@@ -3,10 +3,10 @@ const catchAsync = require("../utils/catchAsync");
 const appError =require("../utils/appError");
 
 exports.createSubject = catchAsync(async (req, res, next) => {
-  const { name, code, branch, semester } = req.body;
+  const { name, code, branch, semester, teacher } = req.body;
 
-  if (!name || !code || !branch || !semester) {
-    return next(new appError("All fields are required", 400));
+  if (!name || !code || !branch || !semester || !teacher) {
+    return next(new appError("All fields including teacher are required", 400));
   }
 
   const existing = await Subject.findOne({ code });
@@ -18,7 +18,8 @@ exports.createSubject = catchAsync(async (req, res, next) => {
     name,
     code,
     branch,
-    semester
+    semester,
+    teacher
   });
 
   res.status(201).json({
@@ -27,10 +28,9 @@ exports.createSubject = catchAsync(async (req, res, next) => {
   });
 });
 
-
 // Get all subjects
-exports.getAllSubjects = catchAsync(async (req, res) => {
-  const subjects = await Subject.find();
+exports.getAllSubjects = catchAsync(async (req, res, next) => {
+  const subjects = await Subject.find().populate("teacher", "name email");
 
   res.status(200).json({
     status: "success",

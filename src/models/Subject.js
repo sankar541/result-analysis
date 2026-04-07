@@ -21,7 +21,12 @@ const subjectSchema = new mongose.Schema({
         required:true,
         enum:[1,2,3,4,5,6,7,8],
 
-    }
+    },
+    teacher: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User", 
+    required: true
+  }
 });
 const Subject = mongose.model("Subject", subjectSchema);
 module.exports = Subject;
