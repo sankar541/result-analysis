@@ -6,13 +6,13 @@ const appError = require("../utils/appError");
 
 exports.getBranchAnalytics = catchAsync(async (req, res, next) => {
 
-  const branch = req.params.branch;
+  const { branch, semester } = req.params;
 
-  // get all subjects for the branch
-  const subjects = await Subject.find({ branch });
+  // get subjects for branch + semester
+  const subjects = await Subject.find({ branch, semester });
 
   if (!subjects.length) {
-    return next(new appError("No subjects found for this branch", 404));
+    return next(new appError("No subjects found for this branch & semester", 404));
   }
 
   const analytics = [];
@@ -47,13 +47,14 @@ exports.getBranchAnalytics = catchAsync(async (req, res, next) => {
 
     analytics.push({
       subject: subject.name,
+      semester,
       ...gradeMap
     });
-
   }
 
   res.status(200).json({
     status: "success",
+    results: analytics.length,
     data: analytics
   });
 

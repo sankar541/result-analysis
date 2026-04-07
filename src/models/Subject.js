@@ -23,7 +23,7 @@ const subjectSchema = new mongose.Schema({
 
     },
     teacher: {
-    type: mongoose.Schema.Types.ObjectId,
+    type: mongose.Schema.Types.ObjectId,
     ref: "User", 
     required: true
   }

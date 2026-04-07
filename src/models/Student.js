@@ -21,7 +21,7 @@ const studentSchema = new mongoose.Schema({
   semester: {
     type: Number,
     required: true,
-    enum: [1,2,3,4,5,6,7,8] // 🔥 small improvement
+    enum: [1,2,3,4,5,6,7,8] // 
   },
 
   subjects: [
