@@ -22,6 +22,8 @@ app.use("/api/marks",require("./routes/marks"));
 app.use("/api/subjects", require("./routes/subject"));
 app.use("/api/analytics", require("./routes/analytics"));
 app.use("/api/students", require("./routes/student"));
+app.use("/api/result", require("./routes/table"));
+
 app.get("/", (req, res) => {
   res.json({ message: "API Running Successfully 🚀" });
 })
